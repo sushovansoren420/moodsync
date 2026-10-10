@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}
+MoodSync | Dashboard
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{% include "partials/navbar.html" %}
+
+<!-- ==========================================
+            AI PROCESSING OVERLAY
+========================================== -->
+
+<div class="processing-overlay" id="processingOverlay">
+
+    <div class="processing-card">
+
+        <div class="processing-orb">
+
+            <i class="bi bi-music-note-beamed"></i>
+
+        </div>
+
+        <h2>
+
+            MoodSync AI
+
+        </h2>
+
+        <p id="processingStatus">
+
+            Analyzing your image...
+
+        </p>
+
+        <div class="processing-bar">
+
+            <div class="processing-progress"></div>
+
+        </div>
+
+        <small>
+
+            Please don't close this window.
+
+        </small>
+
+    </div>
+
+</div>
+
+<section class="dashboard">
+
+    <div class="container">
+
+        <div class="dashboard-hero">
+
+            <span class="hero-badge">
+
+                <i class="bi bi-stars"></i>
+
+                Your Creative Workspace
+
+            </span>
+
+            <h1>
+
+                Welcome back,
+
+                <span>{{ current_user.username }}</span>
+
+            </h1>
+
+            <p>
+
+                Every image has a soundtrack waiting to be discovered.
+                Let's create something unforgettable.
+
+            </p>
+
+            <div class="dashboard-actions">
+
+                <a href="#" class="primary-action btn-primary-custom" id="startCreating">
+
+                    Start Creating
+
+                </a>
+
+                <a href="#history" class="secondary-action">
+
+                    View History
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="upload-workspace">
+
+            <!-- LEFT SIDE -->
+
+            <div class="upload-panel">
+
+                <div class="upload-box" id="uploadBox">
+
+                    <form id="uploadForm" action="{{ url_for('music.generate') }}" method="POST"
+                        enctype="multipart/form-data">
+                        <input type="file" id="imageInput" name="image" accept="image/*" hidden>
+
+
+                        <div class="upload-content" id="uploadContent">
+
+                            <i class="bi bi-cloud-arrow-up-fill"></i>
+
+                            <h2>
+
+                                Upload Your Image
+
+                            </h2>
+
+                            <p>
+
+                                Drag & Drop your image here
+                                or click below to browse.
+
+                            </p>
+
+                            <button type="button" class="upload-btn btn-primary-custom" id="browseBtn">
+
+                                Choose Image
+
+                            </button>
+                            <small>
+
+                                Supports JPG, PNG & WEBP • Maximum 10 MB
+
+                            </small>
+
+                        </div>
+
+                        <!-- IMAGE PREVIEW -->
+
+                        <div class="preview-container" id="previewContainer">
+
+                            <img id="previewImage">
+
+                            <div class="preview-overlay">
+
+                                <button class="change-image" id="changeImage">
+
+                                    Change Image
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                </div>
+
+                <button type="button" class="generate-btn" id="generateBtn" >
+
+                    <i class="bi bi-music-note-beamed"></i>
+
+                    Generate Soundtrack
+
+                </button>
+                </form>
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="workspace-sidebar">
+
+                <div class="sidebar-card">
+
+                    <h3>
+
+                        Recent Creations
+
+                    </h3>
+
+                    <p>
+
+                        Your masterpieces will appear here.
+
+                    </p>
+
+                </div>
+
+                <div class="sidebar-card">
+
+                    <h3>
+
+                        Quick Actions
+
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            <i class="bi bi-clock-history"></i>
+                            History
+                        </li>
+
+                        <li>
+                            <i class="bi bi-heart"></i>
+                            Favorites
+                        </li>
+
+                        <li>
+                            <i class="bi bi-person"></i>
+                            Profile
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

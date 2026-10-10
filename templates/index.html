@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block styles %}
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/hero.css') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/hero-effects.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+{% include "partials/navbar.html" %}
+
+{% include "partials/hero.html" %}
+
+{% include "partials/footer.html" %}
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/hero.js') }}"></script>
+
+{% endblock %}

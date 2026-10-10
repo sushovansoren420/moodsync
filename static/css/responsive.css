@@ -1,0 +1,19 @@
+@media(max-width:992px){
+
+    .custom-navbar .container{
+
+        padding:18px;
+
+    }
+
+    .navbar-nav{
+
+        gap:5px;
+
+        padding-top:20px;
+
+        text-align:center;
+
+    }
+
+}

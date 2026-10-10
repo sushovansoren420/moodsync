@@ -1,0 +1,66 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+<div class="toast-wrapper">
+
+{% for category,message in messages %}
+
+<div class="mood-toast {{ category }}">
+
+    <div class="toast-icon">
+
+        {% if category=="success" %}
+            <i class="bi bi-check-circle-fill"></i>
+
+        {% elif category=="danger" %}
+            <i class="bi bi-x-circle-fill"></i>
+
+        {% elif category=="warning" %}
+            <i class="bi bi-exclamation-circle-fill"></i>
+
+        {% else %}
+            <i class="bi bi-info-circle-fill"></i>
+        {% endif %}
+
+    </div>
+
+    <div class="toast-content">
+
+        <h5>
+
+            {% if category=="success" %}
+                Success
+
+            {% elif category=="danger" %}
+                Error
+
+            {% elif category=="warning" %}
+                Warning
+
+            {% else %}
+                Notice
+
+            {% endif %}
+
+        </h5>
+
+        <p>{{ message }}</p>
+
+    </div>
+
+    <button class="toast-close">
+
+        <i class="bi bi-x"></i>
+
+    </button>
+
+    <div class="toast-progress"></div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+{% endwith %}

@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}
+MoodSync | Register
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{% include "partials/navbar.html" %}
+
+<section class="login-page">
+
+    <div class="login-container">
+
+        <!-- LEFT -->
+
+        <div class="login-left">
+
+            <span class="hero-badge">
+
+                <i class="bi bi-stars"></i>
+
+                Start Your AI Music Journey
+
+            </span>
+
+            <h1>
+
+                Create Your Account.
+
+            </h1>
+
+            <p>
+
+                Join MoodSync and transform ordinary images into
+                immersive AI-generated soundtracks crafted just for you.
+
+            </p>
+
+            <div class="preview-cluster">
+
+                <img src="{{ url_for('static', filename='images/golden-horizon.png') }}" class="preview-one">
+
+                <img src="{{ url_for('static', filename='images/midnight-rain.png') }}" class="preview-two">
+
+                <img src="{{ url_for('static', filename='images/blooming-silence.png') }}" class="preview-three">
+
+                <div class="mini-orb">
+
+                    <i class="bi bi-music-note-beamed"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="login-right">
+
+            <div class="login-card">
+
+                <h2>
+
+                    Create Account
+
+                </h2>
+
+                <p>
+
+                    Join the MoodSync community
+
+                </p>
+
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-person"></i>
+
+                        {{ form.username(
+                        class="form-input",
+                        placeholder="Username"
+                        ) }}
+
+                    </div>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-envelope"></i>
+
+                        {{ form.email(
+                        class="form-input",
+                        placeholder="Email Address"
+                        ) }}
+                        {% for error in form.email.errors %}
+
+                        <small class="text-danger">
+
+                            {{ error }}
+
+                        </small>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-lock"></i>
+
+                        {{ form.password(
+                        class="form-input password-input",
+                        placeholder="Password"
+                        ) }}
+
+                        <button type="button" class="password-toggle">
+
+                            <i class="bi bi-eye"></i>
+
+                        </button>
+                        {% for error in form.password.errors %}
+
+                        <small class="text-danger">
+
+                            {{ error }}
+
+                        </small>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-shield-lock"></i>
+
+                        {{ form.confirm_password(
+                        class="form-input password-input",
+                        placeholder="Confirm Password"
+                        ) }}
+                        <button type="button" class="password-toggle">
+
+                            <i class="bi bi-eye"></i>
+
+                        </button>
+                        {% for error in form.confirm_password.errors %}
+
+                        <small class="text-danger">
+
+                            {{ error }}
+
+                        </small>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {{ form.register(class="login-btn") }}
+
+                </form>
+
+                <div class="divider">
+
+                    <span>OR</span>
+
+                </div>
+
+                <button class="google-btn">
+
+                    <i class="fa-brands fa-google"></i>
+
+                    Continue with Google
+
+                </button>
+
+                <div class="register-link">
+
+                    Already have an account?
+
+                    <a href="{{ url_for('auth.login') }}">
+
+                        Sign In
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,160 @@
+<section class="hero">
+    <div class="cursor-glow"></div>
+    <div class="particle-container"></div>
+
+    <!-- Background Glow -->
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+
+    <div class="container hero-container">
+
+        <div class="hero-grid">
+
+            <!-- LEFT SIDE -->
+
+            <div class="hero-left">
+
+                <div class="hero-badge">
+
+                    <i class="bi bi-stars"></i>
+
+                    Powered by Gemini Vision & MusicGen
+
+                </div>
+
+                <h1 class="hero-title">
+
+                    Turn Images
+
+                    <span>Into Soundtracks</span>
+
+                </h1>
+
+                <p class="hero-description">
+
+                    Upload any image and let artificial intelligence understand
+                    its emotions, atmosphere and visual storytelling before
+                    composing an original soundtrack inspired by what it sees.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button class="btn btn-primary-custom">
+
+                        <i class="bi bi-cloud-upload"></i>
+
+                        Upload Image
+
+                    </button>
+
+                    <button class="btn btn-outline-custom">
+
+                        Explore Demo
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="hero-right">
+
+                <div class="image-cluster">
+
+                    <!-- TOP CARD -->
+
+                    <div class="floating-card card-top">
+
+                        <img src="{{ url_for('static', filename='images/midnight-rain.png') }}" alt="Midnight Rain">
+
+                        <div class="card-overlay">
+
+                            <h5>Midnight Rain</h5>
+
+                            <p>Melancholic • Ambient</p>
+
+                            <i class="bi bi-play-circle-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MAIN CARD -->
+
+                    <div class="floating-card card-main">
+
+                        <img src="{{ url_for('static', filename='images/golden-horizon.png') }}" alt="Golden Horizon">
+
+                        <div class="card-overlay">
+
+                            <h5>Golden Horizon</h5>
+
+                            <p>Hopeful • Cinematic</p>
+
+                            <i class="bi bi-play-circle-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT CARD -->
+
+                    <div class="floating-card card-right">
+
+                        <img src="{{ url_for('static', filename='images/blooming-silence.png') }}"
+                            alt="Blooming Silence">
+
+                        <div class="card-overlay">
+
+                            <h5>Blooming Silence</h5>
+
+                            <p>Peaceful • Piano</p>
+
+                            <i class="bi bi-play-circle-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTTOM CARD -->
+
+                    <div class="floating-card card-bottom">
+
+                        <img src="{{ url_for('static', filename='images/aurora-dreams.png') }}" alt="Aurora Dreams">
+
+                        <div class="card-overlay">
+
+                            <h5>Aurora Dreams</h5>
+
+                            <p>Dreamy • Orchestral</p>
+
+                            <i class="bi bi-play-circle-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                    <!-- AI MUSIC CORE -->
+
+                    <div class="music-orb">
+
+                        <i class="bi bi-music-note-beamed"></i>
+
+                        <span class="spark spark1"></span>
+                        <span class="spark spark2"></span>
+                        <span class="spark spark3"></span>
+                        <span class="spark spark4"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}
+MoodSync | Result
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+{% endblock %}
+
+{% block content %}
+
+{% include "partials/navbar.html" %}
+
+<section class="result-page">
+
+    <div class="container">
+
+        <!-- =========================
+                HERO
+        ========================== -->
+
+        <div class="result-hero">
+
+            <span class="hero-badge">
+
+                <i class="bi bi-stars"></i>
+
+                MoodSync AI Generation
+
+            </span>
+
+            <h1>
+
+                Your Soundtrack
+
+                <span>is Ready</span>
+
+            </h1>
+
+            <p>
+
+                MoodSync analyzed your image and created
+                a unique soundtrack inspired by its colors,
+                lighting and atmosphere.
+
+            </p>
+
+        </div>
+
+        <!-- =========================
+                RESULT GRID
+        ========================== -->
+
+        <div class="result-grid">
+
+            <!-- IMAGE -->
+
+            <div class="image-card">
+
+                <img src="{{ url_for('static', filename=generation.image_path) }}" alt="Uploaded Image">
+
+            </div>
+
+            <!-- DETAILS -->
+
+            <div class="result-details">
+
+                <!-- Mood -->
+
+                <div class="result-card">
+
+                    <h3>
+
+                        Detected Mood
+
+                    </h3>
+
+                    <div class="mood-tags">
+
+                        {% if generation.mood %}
+
+                        <span>{{ generation.mood }}</span>
+
+                        {% else %}
+
+                        <span>Processing...</span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <!-- Prompt -->
+
+                <div class="result-card">
+
+                    <h3>
+
+                        AI Prompt
+
+                    </h3>
+
+                    {% if generation.prompt %}
+
+                    <p>
+
+                        {{ generation.prompt }}
+
+                    </p>
+
+                    {% else %}
+
+                    <p>
+
+                        Your soundtrack is currently being generated.
+
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+                AUDIO
+        ========================== -->
+
+
+
+
+        <div class="audio-section">
+            <div class="result-card">
+                <h3>Generated Soundtrack</h3>
+
+                {% if generation.audio_path %}
+                <audio controls preload="metadata" style="width: 100%;">
+                    <source src="{{ url_for('static', filename=generation.audio_path) }}" type="audio/wav">
+                    Your browser does not support audio playback.
+                </audio>
+                {% else %}
+                <p>Soundtrack is not available yet.</p>
+                {% endif %}
+            </div>
+        </div>
+       
+
+
+        <!-- =========================
+                ACTIONS
+        ========================== -->
+        
+
+        <div class="result-buttons">
+
+            {% if generation.audio_path %}
+            <a href="{{ url_for('static', filename=generation.audio_path) }}" class="download-btn"
+                download="moodsync_soundtrack.wav">
+
+                <i class="bi bi-download"></i>
+                Download Soundtrack
+            </a>
+            {% else %}
+            <button class="download-btn" disabled>
+                <i class="bi bi-hourglass-split"></i>
+                Generating...
+            </button>
+            {% endif %}
+
+            <a href="{{ url_for('music.dashboard') }}" class="again-btn">
+                <i class="bi bi-arrow-repeat"></i>
+                Generate Another
+            </a>
+
+        </div>
+        
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/result.js') }}"></script>
+
+{% endblock %}

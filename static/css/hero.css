@@ -1,0 +1,600 @@
+/* ==========================================================
+                    HERO SECTION
+========================================================== */
+
+.hero {
+  position: relative;
+
+  height: 100vh;
+
+  overflow: hidden;
+
+  background: #09090b;
+}
+
+/* ==========================================================
+                    CONTAINER
+========================================================== */
+
+.hero-container {
+  width: min(1400px, 92%);
+
+  margin: auto;
+
+  height: 100%;
+}
+
+.hero-grid {
+  height: 100%;
+
+  display: grid;
+
+  grid-template-columns: 45% 55%;
+
+  align-items: center;
+
+  padding-top: 80px;
+}
+
+/* ==========================================================
+                    LEFT CONTENT
+========================================================== */
+
+.hero-left {
+  position: relative;
+
+  z-index: 10;
+
+  padding-left: 20px;
+}
+
+.hero-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 18px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(12px);
+
+  color: #d5d5dd;
+
+  margin-bottom: 28px;
+}
+
+.hero-title {
+  font-family: "Space Grotesk", sans-serif;
+
+  font-size: 4rem;
+
+  line-height: 1.05;
+
+  font-weight: 700;
+
+  color: white;
+}
+
+.hero-title span {
+  display: block;
+
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+
+  background-clip: text;
+
+  -webkit-background-clip: text;
+
+  color: transparent;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  margin-top: 28px;
+
+  max-width: 560px;
+
+  color: #bdbdc7;
+
+  font-size: 1.08rem;
+
+  line-height: 1.9;
+}
+
+/* ==========================================================
+                    BUTTONS
+========================================================== */
+
+.hero-buttons {
+  margin-top: 42px;
+
+  display: flex;
+
+  gap: 18px;
+}
+
+.btn-primary-custom {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 14px 32px;
+
+  border: none;
+
+  border-radius: 999px;
+
+  color: white;
+
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+
+  transition: 0.35s ease;
+}
+
+.btn-primary-custom:hover {
+  color: white;
+
+  transform: translateY(-3px);
+}
+
+.btn-primary-custom::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: -120%;
+
+  width: 60%;
+
+  height: 100%;
+
+  background: rgba(255, 255, 255, 0.25);
+
+  transform: skewX(-25deg);
+
+  transition: 0.7s;
+}
+
+.btn-primary-custom:hover::before {
+  left: 150%;
+}
+
+.btn-outline-custom {
+  padding: 14px 30px;
+
+  border-radius: 999px;
+
+  color: white;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  transition: 0.35s;
+}
+
+.btn-outline-custom:hover {
+  background: white;
+
+  color: #111;
+}
+
+/* ==========================================================
+                    HERO RIGHT
+========================================================== */
+
+.hero-right {
+  position: relative;
+
+  display: flex;
+
+  justify-content: flex-start;
+  padding-top: 70px;
+  padding-left: 40px;
+  align-items: center;
+
+  width: 100%;
+
+  height: 100%;
+}
+
+/* ==========================================================
+                    IMAGE CLUSTER
+========================================================== */
+
+.image-cluster {
+  position: relative;
+
+  width: 560px;
+
+  height: 560px;
+
+  margin: auto;
+}
+
+/* ==========================================================
+                    FLOATING CARDS
+========================================================== */
+
+.floating-card {
+  position: absolute;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+  z-index: 2;
+  cursor: pointer;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: #121212;
+
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s,
+    filter 0.45s,
+    z-index 0s;
+
+  transform-style: preserve-3d;
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(124, 58, 237, 0.12);
+}
+
+.floating-card img {
+  width: 100%;
+
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.floating-card:hover {
+  z-index: 50;
+
+  transform: translateY(-15px) scale(1.08);
+
+  box-shadow:
+    0 45px 90px rgba(0, 0, 0, 0.6),
+    0 0 45px rgba(124, 58, 237, 0.35);
+}
+/* Glass Reflection */
+
+.floating-card::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18),
+    transparent 35%
+  );
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+/* ==========================================================
+                    CARD POSITIONS
+========================================================== */
+
+.card-top {
+  width: 165px;
+
+  height: 220px;
+
+  left: 210px;
+  top: 0px;
+  transform: rotate(-8deg);
+
+  z-index: 2;
+}
+
+.card-main {
+  width: 260px;
+
+  height: 350px;
+
+  left: 40px;
+  top: 150px;
+
+  transform: rotate(-6deg);
+
+  z-index: 5;
+}
+
+.card-right {
+  width: 195px;
+
+  height: 270px;
+
+  right: 35px;
+  top: 45px;
+
+  transform: rotate(7deg);
+
+  z-index: 4;
+}
+
+.card-bottom {
+  width: 230px;
+
+  height: 300px;
+
+  left: 180px;
+  bottom: 10px;
+
+  transform: rotate(5deg);
+
+  z-index: 3;
+}
+
+/* ==========================================================
+                    CARD OVERLAY
+========================================================== */
+
+.card-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: flex-end;
+
+  padding: 22px;
+
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+
+  transform: translateY(100%);
+
+  opacity: 0;
+
+  transition:
+    transform 0.45s,
+    opacity 0.45s;
+}
+
+.floating-card:hover .card-overlay {
+  transform: translateY(0);
+
+  opacity: 1;
+}
+
+.card-overlay h5 {
+  color: white;
+
+  margin: 0;
+
+  font-size: 1.1rem;
+
+  font-weight: 600;
+}
+
+.card-overlay p {
+  color: #d8d8d8;
+
+  margin: 6px 0 14px;
+
+  font-size: 0.9rem;
+}
+
+.card-overlay i {
+  color: white;
+
+  font-size: 28px;
+}
+
+/* ==========================================================
+                    AI MUSIC CORE
+========================================================== */
+
+.music-orb {
+  position: absolute;
+
+  left: 52%;
+
+  top: 48%;
+
+  transform: translate(-50%, -50%);
+
+  width: 82px;
+
+  height: 82px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 100;
+
+  font-size: 30px;
+
+  color: white;
+
+  background: linear-gradient(135deg, #7c3aed, #22d3ee, #ec4899, #7c3aed);
+
+  background-size: 300% 300%;
+
+  box-shadow:
+    0 0 35px rgba(124, 58, 237, 0.45),
+    0 0 90px rgba(124, 58, 237, 0.22);
+}
+
+/* ==========================================================
+                    MUSIC ICON
+========================================================== */
+
+.music-orb i {
+  position: relative;
+
+  z-index: 3;
+
+  font-size: 36px;
+}
+
+/* ==========================================================
+                    SPARKS
+========================================================== */
+
+.spark {
+  position: absolute;
+
+  width: 6px;
+
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  box-shadow:
+    0 0 10px white,
+    0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.spark1 {
+  top: -18px;
+
+  left: 22px;
+}
+
+.spark2 {
+  top: 18px;
+
+  right: -15px;
+}
+
+.spark3 {
+  left: -15px;
+
+  bottom: 18px;
+}
+
+.spark4 {
+  right: 18px;
+
+  bottom: -18px;
+}
+
+/* ==========================================================
+                    HERO GLOW
+========================================================== */
+
+.hero-glow {
+  position: absolute;
+
+  width: 560px;
+
+  height: 560px;
+
+  border-radius: 50%;
+
+  filter: blur(160px);
+
+  opacity: 0.18;
+
+  z-index: 0;
+}
+
+.hero-glow-one {
+  left: -180px;
+
+  top: -180px;
+
+  background: #7c3aed;
+}
+
+.hero-glow-two {
+  right: -180px;
+
+  bottom: -180px;
+
+  background: #22d3ee;
+}
+
+/* ==========================================================
+                    RESPONSIVE
+========================================================== */
+
+@media (max-width: 1200px) {
+  .image-cluster {
+    transform: scale(0.9);
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    height: auto;
+
+    padding: 140px 0 80px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+
+    gap: 80px;
+  }
+
+  .hero-left {
+    text-align: center;
+
+    padding-left: 0;
+  }
+
+  .hero-description {
+    margin-left: auto;
+
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-right {
+    min-height: 650px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .image-cluster {
+    transform: scale(0.75);
+  }
+}
+
+@media (max-width: 576px) {
+  .image-cluster {
+    transform: scale(0.62);
+  }
+}
